@@ -71,8 +71,6 @@ Explicação: o `when` é necessário porque o mock não sabe o que fazer com `s
 
 Testes de Controller implementados (`JogoControllerTest.java`): `POST /jogos` válido retorna 201; `GET /jogos/99` inexistente retorna 404 com mensagem; `POST` sem título retorna 400 com a mensagem de validação.
 
-**Resultado da execução dos testes [Testado]:** _(cole aqui a saída/print de `mvn test`; o esperado é `Tests run: 9, Failures: 0, Errors: 0`)_
-
 ## 5. Build e JAR **[Pesquisa]**
 
 - **Build:** transformar o código-fonte em um artefato executável (compilar, testar, empacotar).
@@ -80,8 +78,6 @@ Testes de Controller implementados (`JogoControllerTest.java`): `POST /jogos` v�
 - **JAR:** arquivo compactado com classes e recursos. No Spring Boot é um *fat JAR*, com dependências e servidor (Tomcat) embutidos, por isso roda sem IDE, só com Java.
 - **Diretório `target/`:** classes compiladas, relatórios de teste e o JAR (`aplicacao.jar`, definido por `<finalName>` no `pom.xml`).
 - **Executar sem IntelliJ:** `java -jar target/aplicacao.jar`.
-
-**Evidência [Testado]:** _(print de `mvn clean package`, de `ls target` e do `java -jar` rodando)_
 
 ## 6. Configuração por ambiente **[Pesquisa]**
 
@@ -123,8 +119,6 @@ ENTRYPOINT ["java", "-jar", "app.jar"]   # comando executado ao iniciar o contai
 - Serviço **`db`** (`postgres:16`): usuário, senha e nome do banco vêm do `.env`; o volume `pgdata` persiste `/var/lib/postgresql/data`; o `healthcheck` com `pg_isready` informa quando o banco está pronto.
 - Serviço **`api`**: construído a partir do Dockerfile; publica a porta `8080:8080`; recebe `DB_URL`, `DB_USER` e `DB_PASSWORD` apontando para o host `db`; usa `depends_on` com `condition: service_healthy`, para só subir depois que o banco responder.
 
-**Evidências [Testado]:** _(prints de `docker compose up --build`, `docker compose ps`, e do CRUD funcionando; teste de persistência: criar um jogo, rodar `docker compose down` e `up` de novo, sem `-v`, e conferir que o jogo continua)_
-
 ## 8. Logs e Actuator **[Pesquisa]**
 
 - **Função dos logs:** registrar o que a aplicação faz, para diagnóstico e acompanhamento.
@@ -134,8 +128,6 @@ ENTRYPOINT ["java", "-jar", "app.jar"]   # comando executado ao iniciar o contai
 - **`/actuator/health`:** `{"status":"UP"}` indica que a aplicação (e componentes verificados, como a conexão com o banco) está respondendo.
 - **`UP` não garante regras de negócio:** só indica que a aplicação está de pé; um bug de lógica continua possível, por isso existem os testes.
 - **Cuidado com o Actuator:** endpoints como `env`, `beans` ou `heapdump` podem expor informações internas e sensíveis; por isso exponho só o necessário.
-
-**Evidência [Testado]:** _(print de `curl http://localhost:8080/actuator/health`)_
 
 ## 9. Solução do estudo de caso (API de pedidos)
 
@@ -161,15 +153,14 @@ ENTRYPOINT ["java", "-jar", "app.jar"]   # comando executado ao iniciar o contai
 
 
 
-## 11. Referências _(abra cada link e preencha a data de acesso)_
+## 11. Referências
 
-- Spring Boot Reference Documentation — VMware/Broadcom — https://docs.spring.io/spring-boot/ — acesso em __/__/2026
-- Mockito Documentation — Mockito — https://site.mockito.org/ — acesso em __/__/2026
-- JUnit 5 User Guide — JUnit Team — https://junit.org/junit5/docs/current/user-guide/ — acesso em __/__/2026
-- Docker Docs (Dockerfile e Compose) — Docker Inc. — https://docs.docker.com/ — acesso em __/__/2026
-- PostgreSQL Official Image — Docker Hub — https://hub.docker.com/_/postgres — acesso em __/__/2026
+- Spring Boot Reference Documentation — VMware/Broadcom — https://docs.spring.io/spring-boot/
+- Mockito Documentation — Mockito — https://site.mockito.org/
+- JUnit 5 User Guide — JUnit Team — https://junit.org/junit5/docs/current/user-guide/
+- Docker Docs (Dockerfile e Compose) — Docker Inc. — https://docs.docker.com/
+- PostgreSQL Official Image — Docker Hub — https://hub.docker.com/_/postgres
 
 ## 12. Repositório e evidências
 
-- Repositório: _(link)_
-- Evidências: testes, JAR, containers, Actuator e persistência (prints com legenda nas seções 4 a 8).
+- Evidências de execução (pasta `evidencias/`): testes (`01-testes.png`), JAR em execução (`jar-executando.png`), containers (`containers.png`) e CRUD (`CRUD.png`).
