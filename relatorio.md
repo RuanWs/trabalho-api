@@ -3,6 +3,7 @@
 **Aluno:** Ruan Welisson Nazario Teles  
 **Matrícula:** 01799810  
 **Projeto:** Jogos API (cadastro de jogos) — Spring Boot 3, Java 21, JPA, PostgreSQL
+**Repositorio:**  https://github.com/RuanWs/trabalho-api
 
 > Legenda usada no texto: **[Pesquisa]** = conceito pesquisado; **[Testado]** = executado por mim na minha máquina
 
